@@ -15,7 +15,8 @@ public class FloorCounts {
 
     public int count(int floor) {
         if (!isCounted(floor)) {
-            throw new IllegalArgumentException("Считаются только здания с " + MIN_FLOOR + " по " + MAX_FLOOR + " этаж");
+            throw new IllegalArgumentException("Считаются только здания с " + MIN_FLOOR
+                    + " по " + MAX_FLOOR + " этаж");
         }
         return counts[floor - MIN_FLOOR];
     }

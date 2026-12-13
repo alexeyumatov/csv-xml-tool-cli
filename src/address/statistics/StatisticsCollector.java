@@ -39,7 +39,8 @@ public class StatisticsCollector implements Consumer<Address> {
     private Map<String, FloorCounts> countFloorsByCity() {
         Map<String, FloorCounts> floorsByCity = new TreeMap<>();
         for (Address address : counts.keySet()) {
-            floorsByCity.computeIfAbsent(address.city(), city -> new FloorCounts()).add(address.floor());
+            floorsByCity.computeIfAbsent(address.city(), city -> new FloorCounts())
+                    .add(address.floor());
         }
         return Collections.unmodifiableMap(floorsByCity);
     }

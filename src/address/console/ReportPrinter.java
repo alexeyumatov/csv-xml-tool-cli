@@ -26,7 +26,8 @@ public class ReportPrinter {
             return;
         }
         System.out.println("Дублирующиеся записи (" + duplicates.size() + "):");
-        duplicates.forEach((address, count) -> System.out.println("  " + address + " - " + count + " раз(а)"));
+        duplicates.forEach((address, count) ->
+                System.out.println("  " + address + " - " + count + " раз(а)"));
     }
 
     private void printFloors(Map<String, FloorCounts> floorsByCity) {

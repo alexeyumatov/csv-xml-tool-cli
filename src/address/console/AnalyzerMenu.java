@@ -22,7 +22,8 @@ public class AnalyzerMenu {
 
     public void run() {
         System.out.println("Статистика по справочнику адресов (CSV или XML).");
-        System.out.println("Чтобы завершить работу, введите \"" + EXIT_COMMAND + "\" или нажмите Ctrl+D.");
+        System.out.println("Чтобы завершить работу, введите \"" + EXIT_COMMAND
+                + "\" или нажмите Ctrl+D.");
         try {
             while (true) {
                 String line = input.readLine("Путь к файлу: ");
