@@ -22,9 +22,10 @@ public class CsvAddressReader implements AddressReader {
             List<String> header = records.readRecord()
                     .orElseThrow(() -> new AddressFormatException("CSV-файл пустой"));
             int[] columnIndexes = findColumns(header);
+            StringCache cache = new StringCache();
             Optional<List<String>> fields = records.readRecord();
             while (fields.isPresent()) {
-                consumer.accept(toAddress(fields.get(), columnIndexes,
+                consumer.accept(toAddress(fields.get(), columnIndexes, cache,
                         records.recordLineNumber()));
                 fields = records.readRecord();
             }
@@ -43,12 +44,13 @@ public class CsvAddressReader implements AddressReader {
         return indexes;
     }
 
-    private Address toAddress(List<String> fields, int[] columnIndexes, int lineNumber) {
+    private Address toAddress(List<String> fields, int[] columnIndexes,
+                              StringCache cache, int lineNumber) {
         try {
             return Address.parse(
-                    field(fields, columnIndexes[0]),
-                    field(fields, columnIndexes[1]),
-                    field(fields, columnIndexes[2]),
+                    cache.get(field(fields, columnIndexes[0])),
+                    cache.get(field(fields, columnIndexes[1])),
+                    cache.get(field(fields, columnIndexes[2])),
                     field(fields, columnIndexes[3])
             );
         } catch (IllegalArgumentException e) {

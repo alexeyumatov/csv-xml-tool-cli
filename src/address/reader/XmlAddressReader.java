@@ -29,11 +29,12 @@ public class XmlAddressReader implements AddressReader {
     public void read(Path file, Consumer<Address> consumer) throws IOException {
         try (InputStream in = Files.newInputStream(file)) {
             XMLStreamReader reader = factory.createXMLStreamReader(in);
+            StringCache cache = new StringCache();
             try {
                 while (reader.hasNext()) {
                     if (reader.next() == XMLStreamConstants.START_ELEMENT
                             && ITEM_ELEMENT.equals(reader.getLocalName())) {
-                        consumer.accept(toAddress(reader));
+                        consumer.accept(toAddress(reader, cache));
                     }
                 }
             } finally {
@@ -44,12 +45,12 @@ public class XmlAddressReader implements AddressReader {
         }
     }
 
-    private Address toAddress(XMLStreamReader reader) {
+    private Address toAddress(XMLStreamReader reader, StringCache cache) {
         try {
             return Address.parse(
-                    attribute(reader, "city"),
-                    attribute(reader, "street"),
-                    attribute(reader, "house"),
+                    cache.get(attribute(reader, "city")),
+                    cache.get(attribute(reader, "street")),
+                    cache.get(attribute(reader, "house")),
                     attribute(reader, "floor")
             );
         } catch (IllegalArgumentException e) {
