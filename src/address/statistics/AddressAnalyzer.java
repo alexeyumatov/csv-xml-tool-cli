@@ -24,6 +24,7 @@ public class AddressAnalyzer {
         long start = System.nanoTime();
         StatisticsCollector collector = new StatisticsCollector();
         reader.read(file, collector);
-        return collector.toReport(Duration.ofNanos(System.nanoTime() - start));
+        Report report = collector.toReport();
+        return report.withProcessingTime(Duration.ofNanos(System.nanoTime() - start));
     }
 }

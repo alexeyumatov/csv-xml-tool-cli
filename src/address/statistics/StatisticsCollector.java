@@ -21,8 +21,8 @@ public class StatisticsCollector implements Consumer<Address> {
         totalRecords++;
     }
 
-    public Report toReport(Duration processingTime) {
-        return new Report(totalRecords, findDuplicates(), countFloorsByCity(), processingTime);
+    public Report toReport() {
+        return new Report(totalRecords, findDuplicates(), countFloorsByCity(), Duration.ZERO);
     }
 
     private Map<Address, Integer> findDuplicates() {
