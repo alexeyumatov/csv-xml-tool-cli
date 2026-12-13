@@ -63,6 +63,6 @@ public class XmlAddressReader implements AddressReader {
         if (value == null) {
             throw new IllegalArgumentException("нет атрибута \"" + name + "\"");
         }
-        return value.strip();
+        return value;
     }
 }

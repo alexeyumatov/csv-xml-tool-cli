@@ -19,7 +19,7 @@ public record Address(String city, String street, String house, int floor) {
 
     public static Address parse(String city, String street, String house, String floor) {
         try {
-            return new Address(city, street, house, Integer.parseInt(floor));
+            return new Address(city, street, house, Integer.parseInt(floor.strip()));
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("Этажность должна быть целым числом, а не \"" + floor + "\"");
         }
